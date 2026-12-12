@@ -9,7 +9,7 @@ traefik-mcp
 <p align="center">
 	<img width="300" src="./.github/images/logo.png">
     <br />
-    Short description goes here
+    Let your AI assistant inspect routers, services and middlewares of your Traefik proxy
 </p>
 
 ## Features
