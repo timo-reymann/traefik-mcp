@@ -16,32 +16,63 @@ jobs:
     # Runs for tag pushes and for successful release workflow runs, because
     # tag pushes made with GITHUB_TOKEN do not trigger tag workflows.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # For workflow_run, check out the commit the release tagged.
-          ref: ${{ github.event_name == 'push' && github.ref || github.event.workflow_run.head_sha }}
           fetch-depth: 0
 
+      # For workflow_run, head_sha is the commit the release started from;
+      # the release commit and its tag come right after it. Find that tag,
+      # or skip the publish when the run did not release a new version.
+      - name: Determine release tag
+        id: tag
+        env:
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for tag in $(git tag --list 'v*' --contains "$HEAD_SHA"); do
+            if [ "$(git rev-parse "$tag^{commit}^")" = "$HEAD_SHA" ]; then
+              echo "Found release tag $tag"
+              echo "tag=$tag" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "No new release for $HEAD_SHA, nothing to publish"
+
+      - name: Checkout release tag
+        if: steps.tag.outputs.tag != ''
+        run: git checkout "${{ steps.tag.outputs.tag }}"
+
       - name: Install uv
+        if: steps.tag.outputs.tag != ''
         uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
 
       - name: Install dependencies
+        if: steps.tag.outputs.tag != ''
         run: uv sync --frozen
 
       - name: Lint
+        if: steps.tag.outputs.tag != ''
         run: uv run ruff check .
 
       - name: Test
+        if: steps.tag.outputs.tag != ''
         run: uv run pytest
 
       - name: Build distribution
+        if: steps.tag.outputs.tag != ''
         run: uv build
 
       - name: Upload distribution
+        if: steps.tag.outputs.tag != ''
         uses: actions/upload-artifact@v4
         with:
           name: dist
@@ -50,6 +81,7 @@ jobs:
   publish:
     name: Publish to PyPI
     needs: build
+    if: needs.build.outputs.tag != ''
     runs-on: ubuntu-latest
     # Publish is gated by the "pypi" environment. Configure the environment
     # with required reviewers in the repository settings, so a manual
