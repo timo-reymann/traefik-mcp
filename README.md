@@ -80,10 +80,11 @@ The server exposes these tools:
 The Traefik API is read-only. The server cannot change the configuration of your proxy.
 
 ## Motivation
-<!-- Add bit of context why the project has been created -->
+I want my AI agents to help me run evals, understand my infrastructure and troubleshoot it, without giving them plain SSH access.
 
-## Documentation
-<!-- Link for additional documentations -->
+This server gives agents read-only access to the Traefik API. I can use it from my agent harness locally and remotely. Agents can see how routing and ingress are set up, which helps them track down issues.
+
+Traefik offers its own MCP support, but only in its commercial products.
 
 ## Contributing
 I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
