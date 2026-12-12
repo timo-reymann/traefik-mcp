@@ -17,7 +17,7 @@ traefik-mcp
 <!-- List features as bullet points -->
 
 ## Requirements
-<!-- Add requirements as bullet points if any -->
+- [Traefik 3](https://doc.traefik.io/traefik/) with the [API enabled](https://doc.traefik.io/traefik/operations/api/)
 
 ## Installation
 <!-- Add installation instructions -->
@@ -71,9 +71,3 @@ uv build
 ```
 
 Releases run through [python-semantic-release](https://python-semantic-release.readthedocs.io/). Do not bump the version or edit `CHANGELOG.md` by hand. Use [Conventional Commits](https://www.conventionalcommits.org/) in your commit messages, for example `feat:` or `fix:`. After a merge to `main`, the release workflow bumps the version, updates `CHANGELOG.md`, creates a GitHub release, and publishes to PyPI.
-
-### Credits
-<!-- Add work of others etc. -->
-
-### Alternatives
-<!-- Are there alternatives to use? - List them here -->
