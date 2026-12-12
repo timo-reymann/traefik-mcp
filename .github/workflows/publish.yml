@@ -66,3 +66,7 @@ jobs:
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # The release workflow also completes when no new version was
+          # released, so the current version may already be on PyPI.
+          skip-existing: true
