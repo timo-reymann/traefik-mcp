@@ -7,9 +7,16 @@ license = "MIT"
 authors = [{ name = "Timo Reymann" }]
 requires-python = ">=3.11"
 dependencies = [
-    "mcp>=1.0.0",
+    "mcp>=2.0.0",
     "requests>=2.31.0",
 ]
+
+[project.scripts]
+traefik-mcp = "traefik_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [

@@ -14,16 +14,70 @@ traefik-mcp
 </p>
 
 ## Features
-<!-- List features as bullet points -->
+- MCP server on stdio for the read-only Traefik API
+- Tools for Traefik version, overview, entry points, routers, services, middlewares and TLS certificates
+- Bearer token and Basic auth support
+- Supports instances that use a custom `api.basePath`
 
 ## Requirements
 - [Traefik 3](https://doc.traefik.io/traefik/) with the [API enabled](https://doc.traefik.io/traefik/operations/api/)
 
 ## Installation
-<!-- Add installation instructions -->
+Run without an installation once the package is on PyPI:
+
+```
+uvx traefik-mcp
+```
+
+Or install from source:
+
+```
+uv tool install .
+```
 
 ## Usage
-<!-- Add how to use e.g. code samples etc. -->
+The server reads its configuration from environment variables:
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `TRAEFIK_API_URL` | yes | Base URL of the Traefik instance, for example `https://traefik.internal:8080` |
+| `TRAEFIK_API_BASE_PATH` | no | Value of the Traefik `api.basePath` option, for example `/traefik` |
+| `TRAEFIK_API_TOKEN` | no | Bearer token for the API |
+| `TRAEFIK_API_USERNAME` | no | Username for Basic auth |
+| `TRAEFIK_API_PASSWORD` | no | Password for Basic auth |
+
+Set `TRAEFIK_API_TOKEN` or the Basic auth pair, not both.
+
+Add the server to your MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "traefik": {
+      "command": "uvx",
+      "args": ["traefik-mcp"],
+      "env": {
+        "TRAEFIK_API_URL": "https://traefik.internal:8080",
+        "TRAEFIK_API_TOKEN": "your-token"
+      }
+    }
+  }
+}
+```
+
+The server exposes these tools:
+
+| Tool | Parameters | Description |
+| --- | --- | --- |
+| `traefik_version` | - | Traefik version and codename |
+| `traefik_overview` | - | Request totals, enabled features and active providers |
+| `traefik_entrypoints` | `name?` | List all entry points, or get one by name |
+| `traefik_routers` | `protocol`, `name?`, `search?` | List or get routers; protocol is `http`, `tcp` or `udp` |
+| `traefik_services` | `protocol`, `name?`, `search?` | List or get services; protocol is `http`, `tcp` or `udp` |
+| `traefik_middlewares` | `protocol`, `name?`, `search?` | List or get middlewares; protocol is `http` or `tcp` |
+| `traefik_certificates` | - | TLS certificates, certificate stores and TLS options |
+
+The Traefik API is read-only. The server cannot change the configuration of your proxy.
 
 ## Motivation
 <!-- Add bit of context why the project has been created -->
