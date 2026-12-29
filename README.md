@@ -1,5 +1,6 @@
 traefik-mcp
 ===
+[![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![LICENSE](https://img.shields.io/github/license/timo-reymann/traefik-mcp)](https://github.com/timo-reymann/traefik-mcp/blob/main/LICENSE)
 [![GitHub Actions](https://github.com/timo-reymann/traefik-mcp/actions/workflows/main.yml/badge.svg)](https://github.com/timo-reymann/traefik-mcp/actions/workflows/main.yml)
 [![GitHub Release](https://img.shields.io/github/v/tag/timo-reymann/traefik-mcp?label=version)](https://github.com/timo-reymann/traefik-mcp/releases)
@@ -13,16 +14,19 @@ traefik-mcp
     Let your AI assistant inspect routers, services and middlewares of your Traefik proxy
 </p>
 
-## Features
-- MCP server on stdio for the read-only Traefik API
-- Tools for Traefik version, overview, entry points, routers, services, middlewares and TLS certificates
-- Bearer token and Basic auth support
-- Supports instances that use a custom `api.basePath`
+## Background
+I want my AI agents to help me run evals, understand my infrastructure and troubleshoot it, without giving them plain SSH access.
 
-## Requirements
+This server gives agents read-only access to the Traefik API. I can use it from my agent harness locally and remotely. Agents can see how routing and ingress are set up, which helps them track down issues.
+
+Traefik offers its own MCP support, but only in its commercial products.
+
+## Install
+
+### Requirements
 - [Traefik 3](https://doc.traefik.io/traefik/) with the [API enabled](https://doc.traefik.io/traefik/operations/api/)
 
-## Installation
+
 Run without an installation once the package is on PyPI:
 
 ```
@@ -79,23 +83,11 @@ The server exposes these tools:
 
 The Traefik API is read-only. The server cannot change the configuration of your proxy.
 
-## Motivation
-I want my AI agents to help me run evals, understand my infrastructure and troubleshoot it, without giving them plain SSH access.
-
-This server gives agents read-only access to the Traefik API. I can use it from my agent harness locally and remotely. Agents can see how routing and ingress are set up, which helps them track down issues.
-
-Traefik offers its own MCP support, but only in its commercial products.
-
-## Contributing
-I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
-
-- Reporting a bug
-- Discussing the current state of the configuration
-- Submitting a fix
-- Proposing new features
-- Becoming a maintainer
-
-To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
+## Features
+- MCP server on stdio for the read-only Traefik API
+- Tools for Traefik version, overview, entry points, routers, services, middlewares and TLS certificates
+- Bearer token and Basic auth support
+- Supports instances that use a custom `api.basePath`
 
 ## Development
 
@@ -126,3 +118,17 @@ uv build
 ```
 
 Releases run through [python-semantic-release](https://python-semantic-release.readthedocs.io/). Do not bump the version or edit `CHANGELOG.md` by hand. Use [Conventional Commits](https://www.conventionalcommits.org/) in your commit messages, for example `feat:` or `fix:`. After a merge to `main`, the release workflow bumps the version, updates `CHANGELOG.md`, creates a GitHub release, and publishes to PyPI.
+
+## Contributing
+I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
+
+- Reporting a bug
+- Discussing the current state of the configuration
+- Submitting a fix
+- Proposing new features
+- Becoming a maintainer
+
+To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
+
+## License
+This project is licensed under the terms of the [LICENSE](./LICENSE) file.
