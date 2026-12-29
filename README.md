@@ -1,5 +1,10 @@
 traefik-mcp
 ===
+
+<p align="center">
+	<img width="300" src="./.github/images/logo.png">
+</p>
+
 [![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![LICENSE](https://img.shields.io/github/license/timo-reymann/traefik-mcp)](https://github.com/timo-reymann/traefik-mcp/blob/main/LICENSE)
 [![GitHub Actions](https://github.com/timo-reymann/traefik-mcp/actions/workflows/main.yml/badge.svg)](https://github.com/timo-reymann/traefik-mcp/actions/workflows/main.yml)
@@ -9,9 +14,7 @@ traefik-mcp
 [![pre-commit](https://img.shields.io/badge/%E2%9A%93%20%20pre--commit-enabled-success)](https://pre-commit.com/)
 
 <p align="center">
-	<img width="300" src="./.github/images/logo.png">
-    <br />
-    Let your AI assistant inspect routers, services and middlewares of your Traefik proxy
+Let your AI assistant inspect routers, services and middlewares of your Traefik proxy
 </p>
 
 ## Background
